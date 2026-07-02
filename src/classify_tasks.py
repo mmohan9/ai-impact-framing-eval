@@ -380,6 +380,7 @@ def anthropic_classify(task: Task, frame: str, rubric: dict[str, Any], model: st
         {
             "model": model,
             "max_tokens": 500,
+            "temperature": 0,
             "messages": [
                 {
                     "role": "user",
@@ -449,6 +450,7 @@ def write_rows(path: Path, rows: list[dict[str, str]]) -> None:
         "assistance_mode",
         "rationale",
         "backend",
+        "model",
     ]
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -487,6 +489,7 @@ def main() -> None:
                     "ai_use_case": task.ai_use_case,
                     "frame": frame,
                     "backend": args.backend,
+                    "model": args.model if args.backend == "anthropic" else "heuristic",
                     **result,
                 }
             )

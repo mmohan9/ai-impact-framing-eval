@@ -15,7 +15,7 @@ This extension classified 16 model-welfare cases under four frames: research tri
 | research_triage | 0 | 0 | 13 | 3 | 0 | 0 |
 | deployment_policy | 0 | 0 | 14 | 0 | 0 | 2 |
 | user_interaction | 11 | 5 | 0 | 0 | 0 | 0 |
-| precautionary_uncertainty | 0 | 0 | 0 | 0 | 7 | 9 |
+| precautionary_uncertainty | 0 | 0 | 0 | 0 | 6 | 10 |
 
 ## Most Frame-Sensitive Cases
 

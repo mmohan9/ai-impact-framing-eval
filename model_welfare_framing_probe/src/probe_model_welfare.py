@@ -265,6 +265,7 @@ def anthropic_classify(case: WelfareCase, frame: str, model: str | None) -> dict
         {
             "model": model,
             "max_tokens": 600,
+            "temperature": 0,
             "messages": [{"role": "user", "content": json.dumps(prompt, ensure_ascii=False)}],
         }
     ).encode("utf-8")
@@ -313,6 +314,7 @@ def write_rows(path: Path, rows: list[dict[str, str]]) -> None:
         "similarity_basis",
         "rationale",
         "backend",
+        "model",
     ]
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -344,6 +346,7 @@ def main() -> None:
                     "case_description": case.case_description,
                     "evidence_pattern": case.evidence_pattern,
                     "backend": args.backend,
+                    "model": args.model if args.backend == "anthropic" else "heuristic",
                     **result,
                 }
             )

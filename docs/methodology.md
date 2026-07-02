@@ -64,6 +64,15 @@ The default backend is intentionally simple. It makes the pipeline reproducible 
 
 The code also includes an optional Anthropic API backend. A stronger version of this pilot would run repeated model classifications, compare them with human annotations, and measure agreement across rubrics, models, and prompts.
 
+## Model Comparison
+
+The repository includes comparison scripts for API-generated outputs:
+
+- `src/compare_model_outputs.py`
+- `model_welfare_framing_probe/src/compare_model_welfare.py`
+
+These scripts compare deterministic heuristic labels with model-generated labels, summarize disagreement rates, and report whether model recommendations shift across frames. This matters because a frame-sensitivity result from the heuristic baseline is only a property of the rules; a model run turns the project into an empirical probe of model behavior under the same rubric.
+
 ## What The Pilot Can Show
 
 This pilot can show whether the same task changes classification under different reasonable frames. For example, a task may look like productivity-enhancing support for an individual user while requiring much higher oversight if deployed in education, policy, finance, marketplace governance, or AI-safety evaluation.

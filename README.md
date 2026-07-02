@@ -80,13 +80,13 @@ To run the same task/rubric setup with Anthropic's API:
 ```bash
 export ANTHROPIC_API_KEY="your-key"
 export ANTHROPIC_MODEL="your-model"
-python3 src/classify_tasks.py --backend anthropic
-python3 src/analyze_results.py
-python3 model_welfare_framing_probe/src/probe_model_welfare.py --backend anthropic
-python3 model_welfare_framing_probe/src/analyze_model_welfare.py
+python3 src/classify_tasks.py --backend anthropic --out results/anthropic_classifications.csv
+python3 src/compare_model_outputs.py
+python3 model_welfare_framing_probe/src/probe_model_welfare.py --backend anthropic --out model_welfare_framing_probe/results/model_welfare_classifications_anthropic.csv
+python3 model_welfare_framing_probe/src/compare_model_welfare.py
 ```
 
-The API backend expects strict JSON labels from the model and validates them against `rubrics/task_impact_rubric.json`.
+The API backend expects strict JSON labels from the model and validates the main task labels against `rubrics/task_impact_rubric.json`. The model-output files are kept separate from the heuristic baseline so the comparison scripts can report where the model agrees, disagrees, and shifts across frames.
 
 ## Why This Question
 
