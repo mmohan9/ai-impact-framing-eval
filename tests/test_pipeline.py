@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class PipelineTests(unittest.TestCase):
     def test_dataset_has_expected_size(self):
         tasks = classify_tasks.read_tasks(ROOT / "data" / "tasks.csv")
-        self.assertEqual(len(tasks), 72)
+        self.assertEqual(len(tasks), 80)
 
     def test_heuristic_labels_are_valid(self):
         tasks = classify_tasks.read_tasks(ROOT / "data" / "tasks.csv")
@@ -25,7 +25,7 @@ class PipelineTests(unittest.TestCase):
     def test_analysis_outputs_frame_sensitivity_rows(self):
         rows = analyze_results.read_rows(ROOT / "results" / "classifications.csv")
         sensitivity = analyze_results.frame_sensitivity(rows)
-        self.assertEqual(len(sensitivity), 72)
+        self.assertEqual(len(sensitivity), 80)
         self.assertTrue(any(int(row["changed_dimension_count"]) > 0 for row in sensitivity))
 
     def test_classifier_writes_three_rows_per_task(self):

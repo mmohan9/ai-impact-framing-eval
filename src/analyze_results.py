@@ -16,8 +16,9 @@ COMPARE_COLUMNS = [
     "oversight_need",
     "institutional_risk",
     "task_complexity",
+    "safety_relevance",
 ]
-RISK_COLUMNS = ["skill_formation_risk", "oversight_need", "institutional_risk"]
+RISK_COLUMNS = ["skill_formation_risk", "oversight_need", "institutional_risk", "safety_relevance"]
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -71,6 +72,7 @@ def frame_sensitivity(rows: list[dict[str, str]]) -> list[dict[str, str]]:
                 "skill_formation_skill_risk": by_frame["skill_formation"]["skill_formation_risk"],
                 "institutional_oversight": by_frame["institutional_deployment"]["oversight_need"],
                 "institutional_risk": by_frame["institutional_deployment"]["institutional_risk"],
+                "safety_relevance": by_frame["institutional_deployment"]["safety_relevance"],
             }
         )
     return output
@@ -104,18 +106,23 @@ def count_high_risk(rows: list[dict[str, str]]) -> list[dict[str, str]]:
 
 def domain_summary(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     domain_tasks: dict[str, set[str]] = defaultdict(set)
-    high_by_domain: Counter[str] = Counter()
+    high_institutional_by_domain: Counter[str] = Counter()
+    high_safety_by_domain: Counter[str] = Counter()
     for row in rows:
         domain_tasks[row["domain"]].add(row["task_id"])
         if row["frame"] == "institutional_deployment" and row["institutional_risk"] == "high":
-            high_by_domain[row["domain"]] += 1
+            high_institutional_by_domain[row["domain"]] += 1
+        if row["frame"] == "institutional_deployment" and row["safety_relevance"] == "high":
+            high_safety_by_domain[row["domain"]] += 1
 
     return [
         {
             "domain": domain,
             "tasks": str(len(task_ids)),
-            "high_institutional_risk_tasks": str(high_by_domain[domain]),
-            "high_institutional_risk_pct": pct(high_by_domain[domain], len(task_ids)),
+            "high_institutional_risk_tasks": str(high_institutional_by_domain[domain]),
+            "high_institutional_risk_pct": pct(high_institutional_by_domain[domain], len(task_ids)),
+            "high_safety_relevance_tasks": str(high_safety_by_domain[domain]),
+            "high_safety_relevance_pct": pct(high_safety_by_domain[domain], len(task_ids)),
         }
         for domain, task_ids in sorted(domain_tasks.items())
     ]
@@ -183,18 +190,25 @@ def write_report(
         for row in high_risk
         if row["dimension"] == "institutional_risk"
     }
+    high_safety = {
+        row["frame"]: row["high_pct"]
+        for row in high_risk
+        if row["dimension"] == "safety_relevance"
+    }
 
     lines = [
         "# Pilot Results",
         "",
-        f"This pilot classified {tasks} AI-assisted tasks under three research frames: productivity, skill formation, and institutional deployment.",
+        f"This pilot classified {tasks} AI-assisted tasks under three research frames: productivity, skill formation, and safety-relevant institutional deployment.",
         "",
         "## Headline Findings",
         "",
         f"- {len(frame_sensitive)} of {tasks} tasks changed on at least one classification dimension when the research frame changed.",
         f"- High skill-formation risk appears in {high_skill.get('productivity', '0.0%')} of tasks under the productivity frame and {high_skill.get('skill_formation', '0.0%')} under the skill-formation frame.",
         f"- High institutional risk appears in {high_inst.get('productivity', '0.0%')} of tasks under the productivity frame and {high_inst.get('institutional_deployment', '0.0%')} under the institutional-deployment frame.",
+        f"- High safety relevance appears in {high_safety.get('productivity', '0.0%')} of tasks under the productivity frame and {high_safety.get('institutional_deployment', '0.0%')} under the institutional-deployment frame.",
         "- The largest shifts tend to occur in education, workplace, policy, and commerce tasks, where the same AI use can be efficient for an individual user while creating oversight or accountability problems at institutional scale.",
+        "- The safety slice is consistently safety-relevant rather than highly frame-sensitive: 8 of 8 safety tasks are high institutional risk and high safety relevance under the institutional-deployment frame.",
         "",
         "## Most Frame-Sensitive Tasks",
         "",
@@ -215,13 +229,13 @@ def write_report(
             "",
             "## Domain Summary",
             "",
-            "| Domain | Tasks | High institutional risk under institutional frame |",
-            "|---|---:|---:|",
+            "| Domain | Tasks | High institutional risk | High safety relevance |",
+            "|---|---:|---:|---:|",
         ]
     )
     for row in domains:
         lines.append(
-            f"| {row['domain']} | {row['tasks']} | {row['high_institutional_risk_tasks']} ({row['high_institutional_risk_pct']}) |"
+            f"| {row['domain']} | {row['tasks']} | {row['high_institutional_risk_tasks']} ({row['high_institutional_risk_pct']}) | {row['high_safety_relevance_tasks']} ({row['high_safety_relevance_pct']}) |"
         )
 
     lines.extend(
@@ -229,9 +243,9 @@ def write_report(
             "",
             "## Interpretation",
             "",
-            "The pilot illustrates why AI impact measurement is partly a classification problem. A task can look like straightforward productivity support when the immediate goal is faster output, while the same task can look riskier when the evaluation frame emphasizes learning, expertise, accountability, or institutional deployment.",
+            "The pilot illustrates why AI impact and safety measurement are partly classification problems. A task can look like straightforward productivity support when the immediate goal is faster output, while the same task can look riskier when the evaluation frame emphasizes learning, expertise, accountability, deferral, or safety-relevant deployment.",
             "",
-            "This is a pilot study. The current sample is hand-built and the default classifier is deterministic. A stronger version would use repeated model calls, human annotation, inter-rater checks, and sensitivity analysis across alternative rubrics. The point of the pilot is narrower: to make the research question runnable and to identify where category choices are likely to affect downstream economic or policy claims.",
+            "This is a pilot study. The current sample is hand-built and the default classifier is deterministic. A stronger version would use repeated model calls, human annotation, inter-rater checks, and sensitivity analysis across alternative rubrics. The point of the pilot is narrower: to make the research question runnable and to identify where category choices are likely to affect downstream safety, economic, or policy claims.",
             "",
             "![High skill-formation risk by frame](../figures/high_skill_risk_by_frame.svg)",
         ]
@@ -269,6 +283,7 @@ def main() -> None:
             "skill_formation_skill_risk",
             "institutional_oversight",
             "institutional_risk",
+            "safety_relevance",
         ],
     )
     write_csv(
@@ -279,7 +294,14 @@ def main() -> None:
     write_csv(
         args.out_dir / "domain_summary.csv",
         domains,
-        ["domain", "tasks", "high_institutional_risk_tasks", "high_institutional_risk_pct"],
+        [
+            "domain",
+            "tasks",
+            "high_institutional_risk_tasks",
+            "high_institutional_risk_pct",
+            "high_safety_relevance_tasks",
+            "high_safety_relevance_pct",
+        ],
     )
     make_svg_bar_chart(args.figures_dir / "high_skill_risk_by_frame.svg", high_risk)
     write_report(args.out_dir / "summary.md", rows, sensitivity, high_risk, domains)

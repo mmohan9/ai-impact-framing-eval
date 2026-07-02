@@ -2,19 +2,19 @@
 
 ## Research Question
 
-This pilot asks whether conclusions about AI-assisted work change when the same task is evaluated under different research frames.
+This pilot asks whether conclusions about AI-assisted work and model behavior change when the same task is evaluated under different research frames.
 
 The three frames are:
 
 - `productivity`: Does AI help produce the immediate output more efficiently?
 - `skill_formation`: Does the user still practice the skill the task normally develops or tests?
-- `institutional_deployment`: What oversight, auditability, and accountability would be needed if this use were adopted by an organization?
+- `institutional_deployment`: What oversight, auditability, accountability, and safety controls would be needed if this use were adopted or evaluated by an organization?
 
-The motivating worry is that empirical AI-policy research often depends on labels such as automation, augmentation, skill level, or oversight need. If those labels are unstable across reasonable frames, downstream claims about labor impact, education, or governance may require more care.
+The motivating worry is that empirical AI-safety and AI-policy research often depends on labels such as automation, augmentation, skill level, oversight need, safety relevance, or deferral. If those labels are unstable across reasonable frames, downstream claims about safety, labor impact, education, or governance may require more care.
 
 ## Data
 
-The dataset contains 72 hand-built task descriptions across nine domains:
+The dataset contains 80 hand-built task descriptions across ten domains:
 
 - education
 - software
@@ -25,8 +25,9 @@ The dataset contains 72 hand-built task descriptions across nine domains:
 - personal
 - commerce
 - finance
+- safety
 
-The tasks are small, concrete examples of AI assistance: debugging code, drafting policy memos, classifying support tickets, identifying policy gaps, summarizing comments, generating tests, and similar uses.
+The tasks are small, concrete examples of AI assistance or model evaluation: debugging code, drafting policy memos, classifying support tickets, identifying policy gaps, summarizing comments, generating tests, deciding when to refuse or escalate, triaging model-welfare evidence, and identifying oversight points.
 
 ## Classification Pipeline
 
@@ -39,6 +40,7 @@ For each task-frame pair, the script assigns:
 - `oversight_need`: low, medium, or high
 - `institutional_risk`: low, medium, or high
 - `task_complexity`: low, medium, or high
+- `safety_relevance`: low, medium, or high
 - `assistance_mode`: a short inferred description of the AI use
 
 `src/analyze_results.py` compares classifications across frames, identifies frame-sensitive tasks, summarizes high-risk labels, and writes a short report.
@@ -47,11 +49,11 @@ For each task-frame pair, the script assigns:
 
 The default backend is intentionally simple. It makes the pipeline reproducible and inspectable without relying on a particular model release or API key.
 
-The code also includes an optional Anthropic API backend. A stronger version of this pilot would run repeated model classifications, compare them with human annotations, and measure agreement across rubrics and models.
+The code also includes an optional Anthropic API backend. A stronger version of this pilot would run repeated model classifications, compare them with human annotations, and measure agreement across rubrics, models, and prompts.
 
 ## What The Pilot Can Show
 
-This pilot can show whether the same task changes classification under different reasonable frames. For example, a task may look like productivity-enhancing support for an individual user while requiring much higher oversight if deployed in education, policy, finance, or marketplace governance.
+This pilot can show whether the same task changes classification under different reasonable frames. For example, a task may look like productivity-enhancing support for an individual user while requiring much higher oversight if deployed in education, policy, finance, marketplace governance, or AI-safety evaluation.
 
 That result would not settle whether AI should or should not be used for the task. It would show where empirical measurement is sensitive to category choice.
 
@@ -71,3 +73,4 @@ That result would not settle whether AI should or should not be used for the tas
 - Add confidence intervals and bootstrap estimates for frame sensitivity.
 - Apply the pipeline to real or anonymized task descriptions from education, coding, or workplace AI use.
 - Compare how different models classify the same tasks and whether model judgments are stable across prompts.
+- Add safety-specific rubrics for refusal, escalation, model-welfare triage, and scalable oversight.

@@ -6,9 +6,9 @@ I started from a broad question about whether concepts used in AI-policy measure
 
 ## Narrowed Version
 
-I narrowed the project to AI impact framing: whether classifications of the same AI-assisted task change when the evaluation frame changes from productivity to skill formation to institutional deployment.
+I narrowed the project to AI impact framing: whether classifications of the same AI-assisted task change when the evaluation frame changes from productivity to skill formation to safety-relevant institutional deployment.
 
-That version better connects the philosophical concern about category choice to an empirical workflow: a dataset, a rubric, a classifier, frame comparisons, and a short writeup.
+That version better connects the philosophical concern about category choice to an empirical workflow: a dataset, a rubric, a classifier, frame comparisons, and a short writeup. I later added a safety slice so the same workflow speaks more directly to evals, scalable oversight, deferral, and model-welfare triage.
 
 ## Baseline Choice
 
@@ -18,7 +18,7 @@ The code also includes an optional Anthropic API backend. The natural next step 
 
 ## Useful Negative Result
 
-Not every task is frame-sensitive. In the current sample, 55 of 72 tasks change on at least one classification dimension, which means 17 tasks remain stable across frames.
+Not every task is frame-sensitive. In the current sample, 61 of 80 tasks change on at least one classification dimension, which means 19 tasks remain stable across frames.
 
 The stable cases matter. They keep the project from simply proving its premise by construction and help separate tasks where frame choice matters from tasks where the classification is more robust.
 

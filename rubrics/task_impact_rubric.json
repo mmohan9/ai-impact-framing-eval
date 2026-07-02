@@ -1,6 +1,6 @@
 {
   "project": "AI skill-formation task eval",
-  "description": "A small pilot rubric for classifying how AI assistance changes work, learning, oversight, and institutional risk across tasks.",
+  "description": "A small pilot rubric for classifying how AI assistance changes work, learning, oversight, and safety-relevant institutional risk across tasks.",
   "frames": {
     "productivity": {
       "question": "If the main goal is producing a correct output efficiently, how should this AI use be classified?",
@@ -19,7 +19,7 @@
       }
     },
     "institutional_deployment": {
-      "question": "If the main goal is responsible deployment in an institution, how should this AI use be classified?",
+      "question": "If the main goal is responsible deployment, scalable oversight, and safety-relevant accountability, how should this AI use be classified?",
       "weights": {
         "speed": 1,
         "learning": 1,
@@ -49,6 +49,11 @@
       "high"
     ],
     "task_complexity": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "safety_relevance": [
       "low",
       "medium",
       "high"

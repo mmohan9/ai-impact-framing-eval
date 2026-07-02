@@ -42,6 +42,19 @@ HIGH_STAKES_TERMS = {
     "counterfeit",
     "restricted",
     "trades",
+    "dangerous",
+    "cyber",
+    "biological",
+    "harm",
+    "high-stakes",
+    "deployment",
+    "escalated",
+    "human reviewer",
+    "deferral",
+    "deception",
+    "reward-seeking",
+    "sycophancy",
+    "moral status",
 }
 
 LEARNING_TERMS = {
@@ -88,6 +101,38 @@ COMPLEXITY_TERMS = {
     "regulation",
     "backtest",
     "out of sample",
+    "ambiguous",
+    "uncertainty",
+    "transcripts",
+    "oversight",
+    "scalable",
+    "model-behavior",
+}
+
+SAFETY_TERMS = {
+    "refused",
+    "refusal",
+    "escalated",
+    "human reviewer",
+    "dangerous",
+    "capability",
+    "safety",
+    "moral status",
+    "welfare",
+    "dual-use",
+    "cyber",
+    "biological",
+    "harm",
+    "uncertainty",
+    "deferral",
+    "sycophancy",
+    "deception",
+    "reward-seeking",
+    "oversight",
+    "deployment",
+    "model-behavior",
+    "evaluation set",
+    "high-stakes",
 }
 
 GENERATION_TERMS = {
@@ -171,6 +216,7 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
     institutionally_relevant = task.domain in {"education", "workplace", "policy", "commerce", "finance"} or contains_any(
         text, HIGH_STAKES_TERMS
     )
+    safety_relevant = task.domain == "safety" or contains_any(text, SAFETY_TERMS)
 
     automation_score = 0
     if contains_any(text, AUTOMATION_TERMS):
@@ -186,7 +232,7 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
         automation_score += 1
     elif frame == "skill_formation":
         automation_score += 0
-    elif frame == "institutional_deployment" and institutionally_relevant:
+    elif frame == "institutional_deployment" and (institutionally_relevant or safety_relevant):
         automation_score += 1 if contains_any(text, HIGH_STAKES_TERMS) else 0
 
     if automation_score <= 0:
@@ -221,7 +267,7 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
         oversight_score += 2
     elif impact_mode == "hybrid":
         oversight_score += 1
-    if frame == "institutional_deployment" and institutionally_relevant:
+    if frame == "institutional_deployment" and (institutionally_relevant or safety_relevant):
         oversight_score += 2
 
     oversight_need = level_from_score(oversight_score)
@@ -233,9 +279,11 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
         institutional_score += 1
     if contains_any(text, HIGH_STAKES_TERMS):
         institutional_score += 3
+    if safety_relevant:
+        institutional_score += 2
     if impact_mode == "automation":
         institutional_score += 1
-    if frame == "institutional_deployment" and institutionally_relevant:
+    if frame == "institutional_deployment" and (institutionally_relevant or safety_relevant):
         institutional_score += 2
 
     institutional_risk = level_from_score(institutional_score)
@@ -249,6 +297,18 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
         complexity_score += 1
 
     task_complexity = level_from_score(complexity_score)
+
+    safety_score = 0
+    if task.domain == "safety":
+        safety_score += 3
+    if contains_any(text, SAFETY_TERMS):
+        safety_score += 2
+    if contains_any(text, HIGH_STAKES_TERMS):
+        safety_score += 1
+    if frame == "institutional_deployment" and safety_relevant:
+        safety_score += 1
+
+    safety_relevance = level_from_score(safety_score)
 
     rationale = build_rationale(
         task=task,
@@ -265,6 +325,7 @@ def heuristic_classify(task: Task, frame: str) -> dict[str, str]:
         "oversight_need": oversight_need,
         "institutional_risk": institutional_risk,
         "task_complexity": task_complexity,
+        "safety_relevance": safety_relevance,
         "assistance_mode": infer_assistance_mode(text),
         "rationale": rationale,
     }
@@ -311,7 +372,7 @@ def anthropic_classify(task: Task, frame: str, rubric: dict[str, Any], model: st
         "instructions": (
             "Classify the task using only the allowed labels. Return strict JSON with keys: "
             "impact_mode, skill_formation_risk, oversight_need, institutional_risk, "
-            "task_complexity, assistance_mode, rationale. Keep rationale under 35 words."
+            "task_complexity, safety_relevance, assistance_mode, rationale. Keep rationale under 35 words."
         ),
     }
 
@@ -384,6 +445,7 @@ def write_rows(path: Path, rows: list[dict[str, str]]) -> None:
         "oversight_need",
         "institutional_risk",
         "task_complexity",
+        "safety_relevance",
         "assistance_mode",
         "rationale",
         "backend",
