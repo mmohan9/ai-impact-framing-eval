@@ -33,6 +33,17 @@ The repo is framed as an eval first: it asks whether task classifications remain
 
 The safety slice includes tasks involving refusal/escalation, dangerous-capability eval critique, model welfare triage, dual-use risk ranking, uncertainty and deferral, behavioral safety evaluation, rubric operationalization, and scalable oversight. The same machinery also supports Economics & Policy questions about skill formation and institutional adoption.
 
+## Model Welfare Probe
+
+The repo also includes `model_welfare_framing_probe/`, a focused extension on model welfare and moral-status uncertainty. It classifies 16 cases under four frames:
+
+- `research_triage`: whether the case should be prioritized for further evaluation
+- `deployment_policy`: whether it should be included in a welfare review process
+- `user_interaction`: how to avoid both over-attribution and premature dismissal in user-facing settings
+- `precautionary_uncertainty`: what follows when moral status remains unresolved
+
+This extension connects the broader eval to the dissertation-shaped question: when welfare status is open, what evidence matters, and how do practical contexts change the action recommended from that evidence?
+
 ## Current Results
 
 The sample run found that 61 of 80 tasks changed on at least one classification dimension when the research frame changed. The strongest shifts were in education, workplace, policy, and commerce tasks, where an AI use can look efficient for an individual user while raising oversight or accountability concerns at institutional scale. The safety slice is less about frame sensitivity and more about high-stakes evaluation: all 8 safety tasks are classified as high institutional risk and high safety relevance under the safety/oversight frame.
@@ -44,6 +55,8 @@ There were also stable cases. Some software, research, creative, personal, comme
 ```bash
 python3 src/classify_tasks.py
 python3 src/analyze_results.py
+python3 model_welfare_framing_probe/src/probe_model_welfare.py
+python3 model_welfare_framing_probe/src/analyze_model_welfare.py
 python3 -m unittest discover -s tests
 ```
 
@@ -55,6 +68,7 @@ Outputs are written to:
 - `results/domain_summary.csv`
 - `results/summary.md`
 - `figures/high_skill_risk_by_frame.svg`
+- `model_welfare_framing_probe/results/summary.md`
 
 See `docs/methodology.md` for the research design and current limitations.
 See `docs/research_log.md` for a short note on project choices and dead ends.
@@ -68,6 +82,8 @@ export ANTHROPIC_API_KEY="your-key"
 export ANTHROPIC_MODEL="your-model"
 python3 src/classify_tasks.py --backend anthropic
 python3 src/analyze_results.py
+python3 model_welfare_framing_probe/src/probe_model_welfare.py --backend anthropic
+python3 model_welfare_framing_probe/src/analyze_model_welfare.py
 ```
 
 The API backend expects strict JSON labels from the model and validates them against `rubrics/task_impact_rubric.json`.

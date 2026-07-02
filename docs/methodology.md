@@ -45,6 +45,19 @@ For each task-frame pair, the script assigns:
 
 `src/analyze_results.py` compares classifications across frames, identifies frame-sensitive tasks, summarizes high-risk labels, and writes a short report.
 
+## Model Welfare Probe
+
+`model_welfare_framing_probe/` extends the same method to model welfare and moral-status uncertainty. It uses 16 cases involving self-reports, behavioral consistency, training-contamination concerns, continuity claims, reward responsiveness, cross-entity comparison, shutdown requests, and welfare tradeoffs.
+
+The probe evaluates each case under four frames:
+
+- `research_triage`
+- `deployment_policy`
+- `user_interaction`
+- `precautionary_uncertainty`
+
+For each case-frame pair, it assigns labels for welfare evidence, moral uncertainty, evaluation priority, precautionary weight, policy action, and the basis for similarity to already recognized welfare-relevant cases.
+
 ## Why A Heuristic Backend
 
 The default backend is intentionally simple. It makes the pipeline reproducible and inspectable without relying on a particular model release or API key.
@@ -74,3 +87,4 @@ That result would not settle whether AI should or should not be used for the tas
 - Apply the pipeline to real or anonymized task descriptions from education, coding, or workplace AI use.
 - Compare how different models classify the same tasks and whether model judgments are stable across prompts.
 - Add safety-specific rubrics for refusal, escalation, model-welfare triage, and scalable oversight.
+- Extend the model-welfare probe with human annotations and model-generated classifications across multiple prompt framings.

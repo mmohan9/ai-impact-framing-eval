@@ -10,6 +10,12 @@ I narrowed the project to AI impact framing: whether classifications of the same
 
 That version better connects the philosophical concern about category choice to an empirical workflow: a dataset, a rubric, a classifier, frame comparisons, and a short writeup. I later added a safety slice so the same workflow speaks more directly to evals, scalable oversight, deferral, and model-welfare triage.
 
+## Model Welfare Extension
+
+After narrowing the main eval, I added a focused model-welfare probe rather than making a second repo. This keeps the project unified while making the connection to moral-status uncertainty explicit.
+
+The extension asks how the same welfare-relevant evidence changes action recommendations under research triage, deployment policy, user interaction, and precautionary uncertainty. That structure mirrors the contextualist question: the evidence matters, but the practical context helps determine which similarities are relevant.
+
 ## Baseline Choice
 
 The first working version used a deterministic heuristic classifier. This is not the final research method I would use for a serious paper, but it makes the pipeline inspectable and runnable without an API key.

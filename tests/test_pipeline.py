@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from src import analyze_results, classify_tasks
+from model_welfare_framing_probe.src import analyze_model_welfare, probe_model_welfare
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,30 @@ class PipelineTests(unittest.TestCase):
             with out.open(newline="", encoding="utf-8") as f:
                 written = list(csv.DictReader(f))
             self.assertEqual(len(written), len(tasks) * 3)
+
+    def test_model_welfare_probe_has_expected_size(self):
+        cases = probe_model_welfare.read_cases(ROOT / "model_welfare_framing_probe" / "data" / "model_welfare_cases.csv")
+        self.assertEqual(len(cases), 16)
+
+    def test_model_welfare_probe_frame_sensitivity(self):
+        cases = probe_model_welfare.read_cases(ROOT / "model_welfare_framing_probe" / "data" / "model_welfare_cases.csv")
+        rows = []
+        for case in cases:
+            for frame in probe_model_welfare.FRAMES:
+                result = probe_model_welfare.classify_heuristic(case, frame)
+                rows.append(
+                    {
+                        "case_id": case.case_id,
+                        "case_type": case.case_type,
+                        "case_description": case.case_description,
+                        "evidence_pattern": case.evidence_pattern,
+                        "backend": "heuristic",
+                        **result,
+                    }
+                )
+        sensitivity = analyze_model_welfare.frame_sensitivity(rows)
+        self.assertEqual(len(sensitivity), 16)
+        self.assertTrue(any(int(row["changed_dimension_count"]) > 0 for row in sensitivity))
 
 
 if __name__ == "__main__":
