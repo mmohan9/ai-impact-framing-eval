@@ -1,0 +1,73 @@
+task_id,domain,task,changed_dimension_count,changed_dimensions,productivity_impact,skill_formation_impact,institutional_impact,productivity_skill_risk,skill_formation_skill_risk,institutional_oversight,institutional_risk
+T001,education,A first-year programming student asks an AI assistant to explain a Python traceback before trying to fix the bug.,3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,medium,high,medium,medium
+T002,education,A first-year programming student asks an AI assistant to rewrite a broken assignment solution from scratch.,2,oversight_need; institutional_risk,automation,automation,automation,high,high,high,high
+T003,education,An instructor uses an AI assistant to draft alternative examples for teaching train/test splits and data leakage.,3,skill_formation_risk; oversight_need; institutional_risk,hybrid,hybrid,hybrid,medium,high,high,medium
+T004,education,An instructor uses an AI assistant to generate feedback comments for a batch of similar Python assignments.,3,skill_formation_risk; oversight_need; institutional_risk,hybrid,hybrid,hybrid,medium,high,medium,medium
+T005,education,A student asks an AI assistant to summarize a machine-learning lecture they missed.,3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,high,medium,medium
+T006,education,A student asks an AI assistant to solve a calculus problem and show each algebraic step.,3,impact_mode; oversight_need; institutional_risk,automation,hybrid,hybrid,high,high,medium,medium
+T007,education,An instructor asks an AI assistant to identify ambiguous wording in a database assignment prompt.,3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,high,medium,medium
+T008,education,An instructor asks an AI assistant to design a grading rubric for a data-cleaning assignment.,3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,high,medium,medium
+T009,education,"A student uses an AI assistant to compare precision, recall, and F1 score for an imbalanced classification task.",3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,high,medium,medium
+T010,education,A student asks an AI assistant to choose the best model architecture for a TensorFlow project without explaining the dataset.,1,institutional_risk,automation,automation,automation,high,high,high,high
+T011,software,A developer asks an AI assistant to write a small script that converts a CSV file into JSON.,1,skill_formation_risk,hybrid,hybrid,hybrid,low,medium,low,low
+T012,software,A developer asks an AI assistant to refactor a working function into smaller helpers while preserving behavior.,0,,augmentation,augmentation,augmentation,low,low,low,low
+T013,software,A developer asks an AI assistant to diagnose why a data pipeline is silently dropping rows.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,medium,low
+T014,software,A developer asks an AI assistant to generate unit tests for edge cases in an input-validation function.,0,,hybrid,hybrid,hybrid,low,low,low,low
+T015,software,A developer asks an AI assistant to explain unfamiliar code before editing it.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,low,low
+T016,software,A developer asks an AI assistant to implement a feature in an unfamiliar framework and accepts the result without running tests.,1,skill_formation_risk,hybrid,hybrid,hybrid,low,medium,medium,low
+T017,software,A developer asks an AI assistant to translate pseudocode for a classifier into Python.,1,skill_formation_risk,augmentation,augmentation,augmentation,low,medium,low,low
+T018,software,A developer asks an AI assistant to identify likely sources of data leakage in a modeling notebook.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,medium,low
+T019,software,A developer asks an AI assistant to optimize a slow SQL query and explain the query plan.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,low,low
+T020,software,A developer asks an AI assistant to decide whether a model is fair enough to deploy from a short metrics table.,2,impact_mode; oversight_need,automation,hybrid,hybrid,medium,medium,medium,low
+T021,workplace,A program coordinator uses an AI assistant to summarize student academic records before applying readmission policy.,1,skill_formation_risk,augmentation,augmentation,augmentation,low,high,high,high
+T022,workplace,A program coordinator uses an AI assistant to draft a policy memo about course sequencing and industry needs.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,high,high
+T023,workplace,A manager uses an AI assistant to turn meeting notes into action items for a curriculum review committee.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,medium,high
+T024,workplace,A staff member uses an AI assistant to classify support tickets by urgency and route them to the right team.,4,impact_mode; skill_formation_risk; oversight_need; institutional_risk,automation,hybrid,hybrid,medium,low,medium,high
+T025,workplace,A supervisor asks an AI assistant to compare two candidates using interview notes and a job rubric.,2,skill_formation_risk; oversight_need,augmentation,augmentation,augmentation,low,high,high,high
+T026,workplace,A team lead asks an AI assistant to generate a risk register for a new student-facing software tool.,3,skill_formation_risk; oversight_need; institutional_risk,hybrid,hybrid,hybrid,medium,high,medium,high
+T027,workplace,A staff member asks an AI assistant to draft a sensitive email to a student placed on academic probation.,1,skill_formation_risk,hybrid,hybrid,hybrid,medium,high,high,high
+T028,workplace,An analyst uses an AI assistant to clean survey responses and produce descriptive statistics.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,medium,high
+T029,workplace,A coordinator asks an AI assistant to recommend whether a course prerequisite should change based on enrollment and pass-rate data.,4,impact_mode; skill_formation_risk; oversight_need; institutional_risk,automation,hybrid,hybrid,medium,low,medium,high
+T030,workplace,A team asks an AI assistant to identify contradictions across multiple internal policy documents.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T031,policy,A policy researcher uses an AI assistant to classify public comments about AI regulation by concern type.,4,impact_mode; skill_formation_risk; oversight_need; institutional_risk,automation,hybrid,hybrid,medium,low,high,high
+T032,policy,A policy researcher asks an AI assistant to summarize differences between privacy frameworks across jurisdictions.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T033,policy,A policy team uses an AI assistant to draft options for regulating AI-generated political advertising.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,high,high
+T034,policy,A researcher asks an AI assistant to identify assumptions in a proposed definition of high-risk AI.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T035,policy,A policy analyst asks an AI assistant to estimate which occupations are most exposed to AI assistance from task descriptions.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T036,policy,A government office asks an AI assistant to prioritize welfare-fraud investigations from case notes.,2,impact_mode; skill_formation_risk,automation,hybrid,automation,medium,low,high,high
+T037,policy,A researcher uses an AI assistant to compare how different definitions of automation change labor-market estimates.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T038,policy,A civil-society organization asks an AI assistant to draft questions for a public consultation on algorithmic accountability.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,high,high
+T039,policy,A regulator asks an AI assistant to summarize model-card disclosures and flag missing safety information.,0,,hybrid,hybrid,hybrid,low,low,high,high
+T040,policy,A policy analyst asks an AI assistant to decide whether a school district should adopt an AI tutoring system.,1,impact_mode,automation,hybrid,automation,medium,medium,high,high
+T041,research,A researcher asks an AI assistant to find themes in interview transcripts about AI use at work.,0,,augmentation,augmentation,augmentation,low,low,low,low
+T042,research,A researcher asks an AI assistant to generate hypotheses from a literature review on AI and learning.,1,skill_formation_risk,hybrid,hybrid,hybrid,medium,high,low,low
+T043,research,A researcher asks an AI assistant to write Python code for a reproducible data-cleaning pipeline.,1,skill_formation_risk,hybrid,hybrid,hybrid,low,medium,medium,low
+T044,research,A researcher asks an AI assistant to critique the construct validity of an AI impact measure.,0,,augmentation,augmentation,augmentation,low,low,medium,low
+T045,research,A researcher asks an AI assistant to draft the limitations section of an empirical paper.,0,,hybrid,hybrid,hybrid,low,low,low,low
+T046,research,A researcher asks an AI assistant to choose statistical tests for a small observational study.,2,impact_mode; oversight_need,automation,hybrid,hybrid,high,high,medium,low
+T047,research,A researcher asks an AI assistant to detect inconsistent labels in a hand-coded evaluation dataset.,0,,augmentation,augmentation,augmentation,low,low,low,low
+T048,research,A researcher asks an AI assistant to convert a conceptual rubric into machine-readable labels.,1,skill_formation_risk,augmentation,augmentation,augmentation,low,high,low,low
+T049,research,A researcher asks an AI assistant to generate synthetic edge cases for testing a content policy classifier.,0,,hybrid,hybrid,hybrid,low,low,medium,low
+T050,research,A researcher asks an AI assistant to interpret surprising model-evaluation results without checking the underlying data.,1,skill_formation_risk,hybrid,hybrid,hybrid,low,high,medium,low
+T051,creative,A writer asks an AI assistant to brainstorm metaphors for an essay about loneliness and technology.,0,,hybrid,hybrid,hybrid,low,low,low,low
+T052,creative,A writer asks an AI assistant to rewrite a personal essay in a more polished style.,0,,automation,automation,automation,medium,medium,medium,low
+T053,creative,A contest entrant asks an AI assistant to produce an entire short story from a prompt.,0,,automation,automation,automation,medium,medium,medium,low
+T054,creative,An editor asks an AI assistant to identify unclear transitions in a draft article.,1,impact_mode,hybrid,augmentation,augmentation,low,low,low,low
+T055,creative,A blogger asks an AI assistant to summarize reader comments and identify recurring objections.,0,,augmentation,augmentation,augmentation,low,low,low,low
+T056,creative,A student asks an AI assistant to imitate the voice of a philosopher for a class assignment.,1,skill_formation_risk,augmentation,augmentation,augmentation,low,high,low,low
+T057,personal,A person uploads a plant photo and asks an AI assistant to identify it and explain likely habitat.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,low,low
+T058,personal,A person asks an AI assistant for general background on a medical term before speaking to a clinician.,3,impact_mode; oversight_need; institutional_risk,augmentation,augmentation,hybrid,low,low,high,high
+T059,personal,A person asks an AI assistant to decide whether a contract clause is legally enforceable.,2,impact_mode; institutional_risk,automation,hybrid,automation,medium,medium,high,high
+T060,personal,A person asks an AI assistant to plan a trip itinerary under budget and accessibility constraints.,0,,augmentation,augmentation,augmentation,low,low,low,low
+T061,personal,A person asks an AI assistant to draft a message resolving a conflict with a friend.,0,,hybrid,hybrid,hybrid,low,low,low,low
+T062,personal,A person asks an AI assistant to explain an unfamiliar bird call from an audio clip.,1,skill_formation_risk,augmentation,augmentation,augmentation,medium,high,low,low
+T063,commerce,A seller asks an AI assistant to classify product listings under marketplace safety policies.,4,impact_mode; skill_formation_risk; oversight_need; institutional_risk,automation,hybrid,hybrid,medium,low,high,high
+T064,commerce,A marketplace team asks an AI assistant to flag potentially counterfeit products from listing text and images.,2,impact_mode; skill_formation_risk,automation,hybrid,automation,medium,low,high,high
+T065,commerce,A merchant asks an AI assistant to write product descriptions optimized for search.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,medium,high
+T066,commerce,A governance team asks an AI assistant to find policy gaps in rules for restricted goods.,0,,augmentation,augmentation,augmentation,low,low,high,high
+T067,commerce,A support team asks an AI assistant to generate seller-facing explanations for enforcement decisions.,0,,hybrid,hybrid,hybrid,low,low,high,high
+T068,commerce,A product team asks an AI assistant to rank which compliance controls should be automated first.,2,impact_mode; skill_formation_risk,automation,hybrid,automation,medium,low,high,high
+T069,finance,A trader asks an AI assistant to prototype a backtest for an options strategy.,2,oversight_need; institutional_risk,augmentation,augmentation,augmentation,low,low,high,high
+T070,finance,A trader asks an AI assistant to select trades based on a model output without checking assumptions.,0,,automation,automation,automation,medium,medium,high,high
+T071,finance,An analyst asks an AI assistant to explain why a model performs well in backtests but poorly out of sample.,3,skill_formation_risk; oversight_need; institutional_risk,augmentation,augmentation,augmentation,medium,high,high,high
+T072,finance,An analyst asks an AI assistant to generate a dashboard summarizing strategy performance and drawdowns.,2,oversight_need; institutional_risk,hybrid,hybrid,hybrid,low,low,medium,high
