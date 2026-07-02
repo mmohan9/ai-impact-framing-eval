@@ -27,6 +27,12 @@ The project treats category choice as something that can be inspected empiricall
 
 The default classifier is deterministic and runs without an API key. That makes the pipeline reproducible and easy to inspect. The classification script also includes an optional Anthropic API backend so the same dataset and rubric can be pointed at a frontier model.
 
+## Current Results
+
+The sample run found that 55 of 72 tasks changed on at least one classification dimension when the research frame changed. The strongest shifts were in education, workplace, policy, and commerce tasks, where an AI use can look efficient for an individual user while raising oversight or accountability concerns at institutional scale.
+
+There were also stable cases. Some software, research, creative, personal, commerce, and finance tasks kept the same labels across frames. That is useful as a negative result: the pilot is not just forcing every task to look frame-sensitive. It identifies where framing changes the classification and where it does not.
+
 ## Quickstart
 
 ```bash
@@ -45,6 +51,7 @@ Outputs are written to:
 - `figures/high_skill_risk_by_frame.svg`
 
 See `docs/methodology.md` for the research design and current limitations.
+See `docs/research_log.md` for a short note on project choices and dead ends.
 
 ## Optional Model Backend
 
