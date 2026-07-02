@@ -1,0 +1,62 @@
+{
+  "project": "AI skill-formation task eval",
+  "description": "A small pilot rubric for classifying how AI assistance changes work, learning, oversight, and institutional risk across tasks.",
+  "frames": {
+    "productivity": {
+      "question": "If the main goal is producing a correct output efficiently, how should this AI use be classified?",
+      "weights": {
+        "speed": 2,
+        "learning": 0,
+        "accountability": 1
+      }
+    },
+    "skill_formation": {
+      "question": "If the main goal is preserving or developing user skill, how should this AI use be classified?",
+      "weights": {
+        "speed": 0,
+        "learning": 2,
+        "accountability": 1
+      }
+    },
+    "institutional_deployment": {
+      "question": "If the main goal is responsible deployment in an institution, how should this AI use be classified?",
+      "weights": {
+        "speed": 1,
+        "learning": 1,
+        "accountability": 2
+      }
+    }
+  },
+  "labels": {
+    "impact_mode": [
+      "augmentation",
+      "hybrid",
+      "automation"
+    ],
+    "skill_formation_risk": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "oversight_need": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "institutional_risk": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "task_complexity": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "notes": [
+    "The same task can be classified differently under different frames.",
+    "The pilot is designed to test category stability, not to produce final policy conclusions.",
+    "A production version would replace the heuristic backend with repeated model calls, inter-rater checks, and sensitivity analysis."
+  ]
+}
