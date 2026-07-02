@@ -1,0 +1,73 @@
+# Methodology
+
+## Research Question
+
+This pilot asks whether conclusions about AI-assisted work change when the same task is evaluated under different research frames.
+
+The three frames are:
+
+- `productivity`: Does AI help produce the immediate output more efficiently?
+- `skill_formation`: Does the user still practice the skill the task normally develops or tests?
+- `institutional_deployment`: What oversight, auditability, and accountability would be needed if this use were adopted by an organization?
+
+The motivating worry is that empirical AI-policy research often depends on labels such as automation, augmentation, skill level, or oversight need. If those labels are unstable across reasonable frames, downstream claims about labor impact, education, or governance may require more care.
+
+## Data
+
+The dataset contains 72 hand-built task descriptions across nine domains:
+
+- education
+- software
+- workplace
+- policy
+- research
+- creative
+- personal
+- commerce
+- finance
+
+The tasks are small, concrete examples of AI assistance: debugging code, drafting policy memos, classifying support tickets, identifying policy gaps, summarizing comments, generating tests, and similar uses.
+
+## Classification Pipeline
+
+`src/classify_tasks.py` reads `data/tasks.csv` and classifies each task under each frame. The default backend is deterministic and heuristic, so the repo can be run without an API key.
+
+For each task-frame pair, the script assigns:
+
+- `impact_mode`: augmentation, hybrid, or automation
+- `skill_formation_risk`: low, medium, or high
+- `oversight_need`: low, medium, or high
+- `institutional_risk`: low, medium, or high
+- `task_complexity`: low, medium, or high
+- `assistance_mode`: a short inferred description of the AI use
+
+`src/analyze_results.py` compares classifications across frames, identifies frame-sensitive tasks, summarizes high-risk labels, and writes a short report.
+
+## Why A Heuristic Backend
+
+The default backend is intentionally simple. It makes the pipeline reproducible and inspectable without relying on a particular model release or API key.
+
+The code also includes an optional Anthropic API backend. A stronger version of this pilot would run repeated model classifications, compare them with human annotations, and measure agreement across rubrics and models.
+
+## What The Pilot Can Show
+
+This pilot can show whether the same task changes classification under different reasonable frames. For example, a task may look like productivity-enhancing support for an individual user while requiring much higher oversight if deployed in education, policy, finance, or marketplace governance.
+
+That result would not settle whether AI should or should not be used for the task. It would show where empirical measurement is sensitive to category choice.
+
+## Limitations
+
+- The dataset is hand-built and small.
+- The default labels come from a deterministic heuristic, not from validated human annotation.
+- The labels are coarse.
+- The current analysis is descriptive rather than causal.
+- The task descriptions are synthetic examples rather than observed usage data.
+
+## Natural Extensions
+
+- Replace or supplement heuristic labels with repeated model calls.
+- Add human-coded labels and inter-rater agreement.
+- Test alternative rubrics for automation, skill formation, and institutional risk.
+- Add confidence intervals and bootstrap estimates for frame sensitivity.
+- Apply the pipeline to real or anonymized task descriptions from education, coding, or workplace AI use.
+- Compare how different models classify the same tasks and whether model judgments are stable across prompts.
